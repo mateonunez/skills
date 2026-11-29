@@ -1,104 +1,161 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <title>Mateo Nunez’s Agent Skills</title>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
-  <style>
-    :root { color-scheme: dark; --ink: #111712; --muted: #acb8a5; --paper: #f4f1e6; --accent: #d9fa85; }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--ink); color: var(--paper); font-family: Arial, sans-serif; }
-    #skills-launch { width: 1920px; height: 1080px; position: relative; overflow: hidden; }
-    .scene { position: absolute; inset: 0; }
-    .frame { position: absolute; inset: 0; padding: 114px 194px; overflow: hidden; }
-    .grid { background-image: linear-gradient(#bbcbb314 1px, transparent 1px), linear-gradient(90deg, #bbcbb314 1px, transparent 1px); background-size: 72px 72px; }
-    .mono, pre { font-family: Menlo, "Liberation Mono", monospace; }
-    .brand { font-size: 29px; font-weight: bold; letter-spacing: .10em; }
-    .brand span { color: var(--accent); margin-right: 12px; }
-    .rule { height: 1px; background: #75836e; opacity: .7; margin-top: 25px; }
-    h1, h2, p, pre { margin: 0; }
-    .hero h1 { font-size: 177px; line-height: .91; letter-spacing: -.091em; margin-top: 145px; }
-    .hero h1 strong { display: block; color: var(--accent); }
-    .hero p { margin-top: 54px; font-size: 39px; color: var(--muted); }
-    .light { background: var(--paper); color: var(--ink); }
-    .light .brand span { color: #406723; }
-    .light .rule { background: #a5ae94; }
-    h2 { font-size: 114px; font-weight: bold; line-height: .97; letter-spacing: -.075em; }
-    .install h2 { margin: 83px 0 42px; }
-    .terminal { border: 1px solid #66745b; border-radius: 18px; background: var(--ink); color: var(--paper); padding: 36px 52px; }
-    .terminal pre { font-size: 36px; line-height: 1.5; }
-    .terminal .prompt, .terminal .result { color: var(--accent); }
-    .terminal .list { color: var(--muted); }
-    .proof h2 { margin-top: 119px; }
-    .proof p { margin-top: 26px; color: var(--muted); font-size: 39px; }
-    .path { display: grid; align-items: center; grid-template-columns: repeat(3, 1fr); margin-top: 99px; }
-    .path div { padding: 29px 19px; border-top: 1px solid #75836e; border-bottom: 1px solid #75836e; text-align: center; font-size: 44px; }
-    .path div + div { border-left: 1px solid #75836e; }
-    .path div:last-child { color: var(--ink); background: var(--accent); border-color: var(--accent); }
-    .end { background: var(--accent); color: var(--ink); }
-    .end .content { position: absolute; inset: 27% 10% auto; text-align: center; }
-    .end h2 { font-size: 143px; letter-spacing: -.083em; }
-    .end p { margin-top: 27px; font-size: 41px; }
-    .end pre { display: inline-block; margin-top: 72px; padding: 24px 35px; background: var(--ink); color: var(--paper); font-size: 35px; border-radius: 10px; }
-  </style>
+<meta charset="utf-8">
+<title>Mateo Nunez’s Agent Skills</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<style>
+  @font-face{font-family:Geist;src:url("assets/fonts/geist-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
+  :root{--paper:#fdfdfc;--ink:#171717;--amber:#f59e0b;--amber-ink:#8c5200}
+  *{box-sizing:border-box}
+  body{margin:0;color:var(--ink);font-family:Geist,Arial,sans-serif;background:var(--ink)}
+  #skills-launch{position:relative;width:1920px;height:1080px;overflow:hidden}
+  .scene{position:absolute;inset:0;background:linear-gradient(90deg,var(--paper) 0 42%,var(--ink) 42% 100%)}
+  .scene header{height:100px;margin:72px 102px 0;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #898989;font-size:27px;font-weight:650;letter-spacing:.115em}
+  header span:last-child{color:var(--paper)}
+  .left{position:absolute;top:278px;left:102px;width:617px}
+  .left h1{margin:29px 0 25px;font-size:88px;line-height:.98;letter-spacing:-.071em;font-weight:675}
+  .left p{margin:0;color:#5d5d59;font-size:36px;line-height:1.24}
+  .chapter{color:var(--amber-ink);font:600 28px ui-monospace,Menlo,monospace}
+  .media{position:absolute;left:861px;top:266px;width:955px;height:537px;object-fit:cover;border:1px solid #5b5854;border-radius:12px;display:block}
+  .live{z-index:2}
+  .media-label{position:absolute;left:862px;top:213px;color:#f4e8d3;font:580 25px ui-monospace,Menlo,monospace;letter-spacing:.09em}
+  .cap{position:absolute;left:862px;top:836px;width:946px;color:#ded7cb;font-size:30px;line-height:1.25}
+  .intro .left{top:294px;width:697px}
+  .intro header span:first-child{font-size:34px}
+  .intro .left h1{font-size:91px;margin:34px 0 38px}
+  .hook-line{display:block;overflow:hidden;padding:0 9px 9px 0;margin-bottom:-9px}
+  .hook-line span{display:block}
+  .hook-skill{display:inline-flex;gap:18px;align-items:center;padding:17px 22px;border:1px solid #e2d7c4;border-radius:9px;background:#f5f0e8;color:var(--ink);font:600 27px ui-monospace,Menlo,monospace}
+  .hook-skill span{color:var(--amber-ink);font-size:21px;letter-spacing:.08em}
+  .hook-screen{z-index:1;overflow:hidden;background:url("assets/after-hours-before.png") center/cover;box-shadow:0 22px 60px #0006}
+  .hook-screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hook-screen video{clip-path:inset(0 100% 0 0)}
+  .hook-sweep{position:absolute;inset:0 auto 0 0;width:3px;background:#ffd88b;box-shadow:0 0 28px 4px #ffb348b0;opacity:0}
+  .hook-label{position:absolute;inset:0 auto auto 0;white-space:nowrap}
+  .terminal{position:absolute;left:861px;top:279px;width:955px;border:1px solid #696969;border-radius:12px;color:#fbfbfb;padding:43px 49px;min-height:449px;background:#111}
+  .terminal p{font-family:ui-monospace,Menlo,monospace;white-space:nowrap;margin:0;font-size:34px;line-height:1.33}
+  .terminal h2{margin:43px 0 22px;font-size:56px;letter-spacing:-.044em}
+  .terminal .note{font-family:Geist,Arial,sans-serif;color:#d5c8b8;font-size:29px;white-space:normal;line-height:1.35}
+  .bad{color:#ffb294}
+  .good{color:#ffd88b}
+  .end .left{top:318px}
+  .end .left h1{font-size:98px}
+  .install{position:absolute;left:861px;top:367px;color:#fdfdfc}
+  .install h2{font-size:62px;line-height:1.01;letter-spacing:-.052em;margin:0 0 38px}
+  .install pre{font:600 35px ui-monospace,Menlo,monospace;border:1px solid #a18b66;background:#101010;border-radius:10px;padding:26px 31px;color:#ffd88b}
+  .install p{font-size:35px;color:#dad3c7}
+</style>
 </head>
 <body>
-  <main id="skills-launch" data-composition-id="skills-launch" data-start="0" data-duration="15" data-width="1920" data-height="1080">
-    <section id="hero" class="clip scene" data-start="0" data-duration="3.6" data-track-index="0">
-      <div class="frame hero grid">
-        <div class="mono brand"><span>~/</span>MATEONUNEZ / SKILLS</div>
-        <div class="rule"></div>
-        <h1>Good work.<strong>On repeat.</strong></h1>
-        <p>18 skills for how I build with coding agents.</p>
+<main id="skills-launch" data-composition-id="skills-launch" data-start="0" data-duration="32" data-width="1920" data-height="1080">
+  <section class="clip scene intro" id="opening" data-start="0" data-duration="3.6" data-track-index="0">
+    <header><span>MATEO NUNEZ’S AGENT SKILLS</span><span>CODEX · CLAUDE CODE</span></header>
+    <div class="left">
+      <div class="chapter">18 reusable workflows</div>
+      <h1><span class="hook-line"><span>Give your agent</span></span><span class="hook-line"><span>a playbook.</span></span></h1>
+      <div class="hook-skill"><span>USE</span>review-the-interface</div>
+    </div>
+    <div class="media-label">
+      <span class="hook-label" id="hook-before">AFTER HOURS · TRACK LIST</span>
+      <span class="hook-label" id="hook-after">AFTER HOURS · LISTENING ROOM</span>
+    </div>
+  </section>
+  <div class="media hook-screen">
+    <video class="clip" id="hook-result" src="assets/after-hours-proof.mp4" data-start="0.7" data-duration="2.9" data-track-index="1" muted playsinline></video>
+    <div class="hook-sweep"></div>
+  </div>
+
+  <section class="clip scene" id="listen" data-start="3.6" data-duration="7.75" data-track-index="0">
+    <header><span>MATEO NUNEZ’S AGENT SKILLS</span><span>AFTER HOURS · DESIGN DEMO</span></header>
+    <div class="left">
+      <div class="chapter">Use review-the-interface</div>
+      <h1>Turn this<br>track list into<br>a listening room.</h1>
+      <p>Put playback and progress where people can find them.</p>
+    </div>
+    <div class="media-label clip" id="listen-before-label" data-start="3.6" data-duration="2.95" data-track-index="2">BEFORE · TRACK LIST</div>
+    <div class="media-label clip" id="listen-after-label" data-start="6.55" data-duration="4.8" data-track-index="2">AFTER · A PLAYABLE LISTENING ROOM</div>
+    <img class="media" src="assets/after-hours-before.png" alt="">
+    <div class="cap clip" id="listen-caption" data-start="7.3" data-duration="4.05" data-track-index="3">The preview plays as the waveform fills.</div>
+  </section>
+  <video class="clip media live" id="listen-playback" src="assets/after-hours-proof.mp4" data-start="6.55" data-duration="4.8" data-track-index="1" muted playsinline></video>
+
+  <section class="clip scene" id="ride" data-start="11.35" data-duration="8.00" data-track-index="0">
+    <header><span>MATEO NUNEZ’S AGENT SKILLS</span><span>SUMMIT LINE · INTERACTION DEMO</span></header>
+    <div class="left">
+      <div class="chapter">Use motion-with-purpose</div>
+      <h1>Reveal this<br>journey stop<br>by stop.</h1>
+      <p>Let the route and landscape respond to the same choice.</p>
+    </div>
+    <div class="media-label clip" id="ride-before-label" data-start="11.35" data-duration="2.9" data-track-index="2">BEFORE · STOP LIST</div>
+    <div class="media-label clip" id="ride-after-label" data-start="14.25" data-duration="5.1" data-track-index="2">AFTER · SELECT A STOP TO ADVANCE</div>
+    <img class="media" src="assets/summit-line-before.png" alt="">
+    <div class="cap clip" id="ride-caption" data-start="15" data-duration="4.35" data-track-index="3">Choose a stop and the landscape moves with you.</div>
+  </section>
+  <video class="clip media live" id="ride-playback" src="assets/summit-line-proof.mp4" data-start="14.25" data-duration="5.1" data-track-index="1" muted playsinline></video>
+
+  <section class="clip scene" id="verify" data-start="19.35" data-duration="7.35" data-track-index="0">
+    <header><span>MATEO NUNEZ’S AGENT SKILLS</span><span>PUBLIC GITHUB RELEASE</span></header>
+    <div class="left">
+      <div class="chapter">Use prove-the-release</div>
+      <h1>Is this the<br>release file?</h1>
+      <p>Check the published SHA-256.</p>
+    </div>
+    <div class="media-label">CAPTURED TERMINAL OUTPUT · V1.0.0</div>
+    <div class="terminal">
+      <p>$ shasum -a 256 -c SHA256SUMS</p>
+      <div class="clip" id="verify-wrong" data-start="19.35" data-duration="3.25" data-track-index="2">
+        <h2 class="bad">skills-launch.mp4: FAILED</h2>
+        <p class="note">The local lookalike has the expected name and different bytes.</p>
       </div>
-    </section>
-    <section id="install" class="clip scene" data-start="3.6" data-duration="4.55" data-track-index="0">
-      <div class="frame install light">
-        <div class="mono brand"><span>~/</span>FIRST RUN</div>
-        <div class="rule"></div>
-        <h2>Pick a workflow.</h2>
-        <div class="terminal">
-          <pre><span class="prompt">$</span> npx skills add . --list
-<span class="result">◇  Found 18 skills</span>
-<span class="list">   find-the-fault
-   prove-the-release
-   show-the-work</span></pre>
-        </div>
+      <div class="clip" id="verify-right" data-start="22.6" data-duration="4.1" data-track-index="2">
+        <h2 class="good">skills-launch.mp4: OK</h2>
+        <p class="note">The actual download matches the published checksum.</p>
       </div>
-    </section>
-    <section id="proof" class="clip scene" data-start="8.15" data-duration="3.5" data-track-index="0">
-      <div class="frame proof grid">
-        <div class="mono brand"><span>~/</span>PROVE THE RELEASE</div>
-        <div class="rule"></div>
-        <h2>What actually shipped?</h2>
-        <p>Follow the same candidate through every check.</p>
-        <div class="mono path"><div>Source</div><div>Artifact</div><div>Runtime</div></div>
-      </div>
-    </section>
-    <section id="end" class="clip scene" data-start="11.65" data-duration="3.35" data-track-index="0">
-      <div class="frame end">
-        <div class="content">
-          <h2>Mateo Nunez’s<br>Agent Skills</h2>
-          <pre>npx skills add mateonunez/skills</pre>
-        </div>
-      </div>
-    </section>
-  </main>
-  <script>
-    const timeline = gsap.timeline({ paused: true });
-    timeline
-      .from(".hero h1", { y: 42, opacity: 0, duration: .62, ease: "power3.out" }, .06)
-      .from(".hero p", { y: 18, opacity: 0, duration: .44, ease: "power2.out" }, .38)
-      .from(".install h2", { x: 48, opacity: 0, duration: .30, ease: "power2.out" }, 3.6)
-      .from(".terminal", { y: 30, opacity: 0, duration: .36, ease: "power2.out" }, 4.05)
-      .from(".terminal .result", { opacity: 0, duration: .21 }, 4.85)
-      .from(".terminal .list", { opacity: 0, duration: .24 }, 5.25)
-      .from(".proof h2", { y: 31, opacity: 0, duration: .41, ease: "power2.out" }, 8.15)
-      .from(".path div", { y: 21, opacity: 0, duration: .30, stagger: .18, ease: "power2.out" }, 8.9)
-      .from(".end .content", { y: 25, opacity: 0, duration: .35, ease: "power3.out" }, 11.65)
-      .set({}, {}, 15);
-    window.__timelines = window.__timelines || {};
-    window.__timelines["skills-launch"] = timeline;
-  </script>
+    </div>
+  </section>
+
+  <section class="clip scene end" id="install" data-start="26.7" data-duration="5.3" data-track-index="0">
+    <header><span>MATEO NUNEZ’S AGENT SKILLS</span><span>GITHUB.COM/MATEONUNEZ/SKILLS</span></header>
+    <div class="left">
+      <div class="chapter">Get started</div>
+      <h1>Pick one<br>workflow.</h1>
+      <p>Use it on your next task.</p>
+    </div>
+    <div class="install">
+      <h2>18 skills for Codex<br>and Claude Code.</h2>
+      <pre>npx skills add mateonunez/skills</pre>
+    </div>
+  </section>
+
+  <audio class="clip" id="audio-hook-skill" src="assets/check-tap.wav" data-start="0.56" data-duration="0.105" data-track-index="4" data-volume="1"></audio>
+  <audio class="clip" id="audio-hook-reveal" src="assets/confirmed.wav" data-start="0.97" data-duration="0.25" data-track-index="4" data-volume="1"></audio>
+  <audio class="clip" id="audio-hook-playback" src="assets/after-hours-sample.m4a" data-start="1.52" data-duration="2.03" data-track-index="4" data-volume="0.55" data-fade-out="0.34"></audio>
+  <audio class="clip" id="audio-live-preview" src="assets/after-hours-sample.m4a" data-start="6.83" data-duration="3.65" data-track-index="4" data-volume="0.35" data-fade-out="0.24"></audio>
+  <audio class="clip" id="audio-rail-reveal" src="assets/check-tap.wav" data-start="14.25" data-duration="0.105" data-track-index="4" data-volume="0.65"></audio>
+  <audio class="clip" id="audio-proof" src="assets/confirmed.wav" data-start="22.6" data-duration="0.25" data-track-index="4" data-volume="0.7"></audio>
+</main>
+<script>
+const timeline=gsap.timeline({paused:true});
+for(const [selector,time] of [['#listen .left',3.6],['#ride .left',11.35],['#verify .left',19.35],['#install .left',26.7],['#install .install',27.0]]){
+  timeline.from(selector,{y:20,opacity:0,duration:.37,ease:'power2.out'},time);
+}
+timeline
+  .from('.hook-line span',{yPercent:105,duration:.42,stagger:.1,ease:'power3.out'},0)
+  .from('.hook-skill',{y:12,opacity:0,duration:.24,ease:'power2.out'},.43)
+  .from('.hook-screen',{x:35,y:12,scale:.94,duration:.58,ease:'power3.out'},0)
+  .to('#hook-result',{clipPath:'inset(0 0% 0 0)',duration:.46,ease:'power2.inOut'},.7)
+  .to('.hook-sweep',{x:953,duration:.46,ease:'power2.inOut'},.7)
+  .to('.hook-sweep',{opacity:1,duration:.1},.73)
+  .to('.hook-sweep',{opacity:0,duration:.1},1.06)
+  .to('#hook-before',{y:-8,opacity:0,duration:.15},.88)
+  .from('#hook-after',{y:8,opacity:0,duration:.22},1.02)
+  .to('.hook-screen',{scale:1.04,duration:.52,ease:'power2.out'},.7)
+  .to('.hook-screen',{scale:1,duration:1.9,ease:'sine.inOut'},1.22)
+  .set('.hook-screen',{visibility:'hidden'},3.6);
+timeline.set({}, {}, 32);
+window.__timelines = window.__timelines || {};
+window.__timelines['skills-launch']=timeline;
+</script>
 </body>
 </html>
