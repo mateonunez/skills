@@ -1,16 +1,25 @@
 {
   "name": "mateonunez-skills",
+  "version": "1.0.0",
+  "description": "18 agent skills for building, reviewing, and proving what shipped.",
   "skills": [
-    "./skills/engineering/setup-mateonunez-skills",
-    "./skills/engineering/result-not-throw",
-    "./skills/engineering/entity-normalization",
-    "./skills/engineering/vertical-slices",
-    "./skills/engineering/node-native-tests",
-    "./skills/engineering/single-tool-per-job",
-    "./skills/engineering/fastify-plugin-shape",
-    "./skills/engineering/code-review",
-    "./skills/productivity/conventional-commits-scoped",
-    "./skills/misc/a11y-default-review",
-    "./skills/misc/types-first-guards"
+    "./skills/engineering/from-brief-to-build",
+    "./skills/engineering/find-the-fault",
+    "./skills/engineering/review-the-diff",
+    "./skills/engineering/prove-the-release",
+    "./skills/engineering/compare-like-for-like",
+    "./skills/engineering/command-line-craft",
+    "./skills/engineering/typescript-house-style",
+    "./skills/productivity/signed-and-scoped",
+    "./skills/productivity/ready-to-resume",
+    "./skills/productivity/work-the-lane",
+    "./skills/productivity/show-the-work",
+    "./skills/productivity/distill-what-worked",
+    "./skills/misc/prototype-to-decide",
+    "./skills/misc/review-the-interface",
+    "./skills/misc/keyboard-first",
+    "./skills/misc/motion-with-purpose",
+    "./skills/personal/colemak-by-default",
+    "./skills/personal/clean-sweep"
   ]
 }

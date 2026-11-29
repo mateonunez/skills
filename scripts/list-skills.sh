@@ -4,4 +4,7 @@ set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 
 cd "$REPO"
-find . -name SKILL.md -not -path '*/node_modules/*' | sed 's|^\./||' | sort
+shopt -s nullglob
+skill_files=(skills/*/*/SKILL.md)
+[ "${#skill_files[@]}" -gt 0 ] || exit 0
+printf '%s\n' "${skill_files[@]}" | sort

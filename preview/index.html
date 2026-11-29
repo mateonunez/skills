@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Mateo Nunez’s Agent Skills</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+  <style>
+    :root { color-scheme: dark; --ink: #111712; --muted: #acb8a5; --paper: #f4f1e6; --accent: #d9fa85; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--ink); color: var(--paper); font-family: Arial, sans-serif; }
+    #skills-launch { width: 1920px; height: 1080px; position: relative; overflow: hidden; }
+    .scene { position: absolute; inset: 0; }
+    .frame { position: absolute; inset: 0; padding: 114px 194px; overflow: hidden; }
+    .grid { background-image: linear-gradient(#bbcbb314 1px, transparent 1px), linear-gradient(90deg, #bbcbb314 1px, transparent 1px); background-size: 72px 72px; }
+    .mono, pre { font-family: Menlo, "Liberation Mono", monospace; }
+    .brand { font-size: 29px; font-weight: bold; letter-spacing: .10em; }
+    .brand span { color: var(--accent); margin-right: 12px; }
+    .rule { height: 1px; background: #75836e; opacity: .7; margin-top: 25px; }
+    h1, h2, p, pre { margin: 0; }
+    .hero h1 { font-size: 177px; line-height: .91; letter-spacing: -.091em; margin-top: 145px; }
+    .hero h1 strong { display: block; color: var(--accent); }
+    .hero p { margin-top: 54px; font-size: 39px; color: var(--muted); }
+    .light { background: var(--paper); color: var(--ink); }
+    .light .brand span { color: #406723; }
+    .light .rule { background: #a5ae94; }
+    h2 { font-size: 114px; font-weight: bold; line-height: .97; letter-spacing: -.075em; }
+    .install h2 { margin: 83px 0 42px; }
+    .terminal { border: 1px solid #66745b; border-radius: 18px; background: var(--ink); color: var(--paper); padding: 36px 52px; }
+    .terminal pre { font-size: 36px; line-height: 1.5; }
+    .terminal .prompt, .terminal .result { color: var(--accent); }
+    .terminal .list { color: var(--muted); }
+    .proof h2 { margin-top: 119px; }
+    .proof p { margin-top: 26px; color: var(--muted); font-size: 39px; }
+    .path { display: grid; align-items: center; grid-template-columns: repeat(3, 1fr); margin-top: 99px; }
+    .path div { padding: 29px 19px; border-top: 1px solid #75836e; border-bottom: 1px solid #75836e; text-align: center; font-size: 44px; }
+    .path div + div { border-left: 1px solid #75836e; }
+    .path div:last-child { color: var(--ink); background: var(--accent); border-color: var(--accent); }
+    .end { background: var(--accent); color: var(--ink); }
+    .end .content { position: absolute; inset: 27% 10% auto; text-align: center; }
+    .end h2 { font-size: 143px; letter-spacing: -.083em; }
+    .end p { margin-top: 27px; font-size: 41px; }
+    .end pre { display: inline-block; margin-top: 72px; padding: 24px 35px; background: var(--ink); color: var(--paper); font-size: 35px; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <main id="skills-launch" data-composition-id="skills-launch" data-start="0" data-duration="15" data-width="1920" data-height="1080">
+    <section id="hero" class="clip scene" data-start="0" data-duration="3.6" data-track-index="0">
+      <div class="frame hero grid">
+        <div class="mono brand"><span>~/</span>MATEONUNEZ / SKILLS</div>
+        <div class="rule"></div>
+        <h1>Good work.<strong>On repeat.</strong></h1>
+        <p>18 skills for how I build with coding agents.</p>
+      </div>
+    </section>
+    <section id="install" class="clip scene" data-start="3.6" data-duration="4.55" data-track-index="0">
+      <div class="frame install light">
+        <div class="mono brand"><span>~/</span>FIRST RUN</div>
+        <div class="rule"></div>
+        <h2>Pick a workflow.</h2>
+        <div class="terminal">
+          <pre><span class="prompt">$</span> npx skills add . --list
+<span class="result">◇  Found 18 skills</span>
+<span class="list">   find-the-fault
+   prove-the-release
+   show-the-work</span></pre>
+        </div>
+      </div>
+    </section>
+    <section id="proof" class="clip scene" data-start="8.15" data-duration="3.5" data-track-index="0">
+      <div class="frame proof grid">
+        <div class="mono brand"><span>~/</span>PROVE THE RELEASE</div>
+        <div class="rule"></div>
+        <h2>What actually shipped?</h2>
+        <p>Follow the same candidate through every check.</p>
+        <div class="mono path"><div>Source</div><div>Artifact</div><div>Runtime</div></div>
+      </div>
+    </section>
+    <section id="end" class="clip scene" data-start="11.65" data-duration="3.35" data-track-index="0">
+      <div class="frame end">
+        <div class="content">
+          <h2>Mateo Nunez’s<br>Agent Skills</h2>
+          <pre>npx skills add mateonunez/skills</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    const timeline = gsap.timeline({ paused: true });
+    timeline
+      .from(".hero h1", { y: 42, opacity: 0, duration: .62, ease: "power3.out" }, .06)
+      .from(".hero p", { y: 18, opacity: 0, duration: .44, ease: "power2.out" }, .38)
+      .from(".install h2", { x: 48, opacity: 0, duration: .30, ease: "power2.out" }, 3.6)
+      .from(".terminal", { y: 30, opacity: 0, duration: .36, ease: "power2.out" }, 4.05)
+      .from(".terminal .result", { opacity: 0, duration: .21 }, 4.85)
+      .from(".terminal .list", { opacity: 0, duration: .24 }, 5.25)
+      .from(".proof h2", { y: 31, opacity: 0, duration: .41, ease: "power2.out" }, 8.15)
+      .from(".path div", { y: 21, opacity: 0, duration: .30, stagger: .18, ease: "power2.out" }, 8.9)
+      .from(".end .content", { y: 25, opacity: 0, duration: .35, ease: "power3.out" }, 11.65)
+      .set({}, {}, 15);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["skills-launch"] = timeline;
+  </script>
+</body>
+</html>

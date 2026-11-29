@@ -12,3 +12,7 @@ Thumbs.db
 # IDE files
 .vscode/
 .idea/
+
+# Local HyperFrames review and render artifacts
+/preview/.hyperframes/
+/preview/renders/

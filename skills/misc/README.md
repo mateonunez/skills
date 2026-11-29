@@ -1,6 +1,6 @@
-# Misc
+# Design and interaction
 
-Tools I keep around but rarely use.
-
-- **[a11y-default-review](./a11y-default-review/SKILL.md)** — Quick accessibility pass after UI changes — keyboard nav, focus visibility, semantic HTML, aria-live, reduced motion. WCAG 2.1 AA bar.
-- **[types-first-guards](./types-first-guards/SKILL.md)** — Use strict TypeScript patterns — discriminated unions for domain concepts, exhaustive checks, nominal typing where needed to prevent ID mix-ups at compile time.
+- [`prototype-to-decide`](./prototype-to-decide/SKILL.md) — Make a product decision visible or playable before building it.
+- [`review-the-interface`](./review-the-interface/SKILL.md) — Walk the real task and keep the interface recognizably part of the product.
+- [`keyboard-first`](./keyboard-first/SKILL.md) — Verify real accessibility behavior with the platform's controls.
+- [`motion-with-purpose`](./motion-with-purpose/SKILL.md) — Use motion to communicate and keep a useful static path.
