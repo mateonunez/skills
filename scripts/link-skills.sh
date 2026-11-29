@@ -1,38 +1,40 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Links all skills in the repository to ~/.claude/skills, so that
-# they can be used by the local Claude CLI.
+repo="$(cd "$(dirname "$0")/.." && pwd -P)"
+dest="${1:-$HOME/.claude/skills}"
+catalog="$("$repo/scripts/list-skills.sh")"
+[ -n "$catalog" ] || exit 0
 
-REPO="$(cd "$(dirname "$0")/.." && pwd)"
-DEST="$HOME/.claude/skills"
+mkdir -p "$dest"
+dest="$(cd "$dest" && pwd -P)"
+case "$dest/" in
+  "$repo/"*)
+    printf 'Skill destination points inside the checkout: %s\n' "$dest" >&2
+    exit 1
+    ;;
+esac
 
-# If ~/.claude/skills is a symlink that resolves into this repo, we'd end up
-# writing the per-skill symlinks back into the repo's own skills/ tree. Detect
-# and bail out instead of polluting the working copy.
-if [ -L "$DEST" ]; then
-  resolved="$(readlink -f "$DEST")"
-  case "$resolved" in
-    "$REPO"|"$REPO"/*)
-      echo "error: $DEST is a symlink into this repo ($resolved)." >&2
-      echo "Remove it (rm \"$DEST\") and re-run; the script will recreate it as a real dir." >&2
-      exit 1
-      ;;
-  esac
-fi
-
-mkdir -p "$DEST"
-
-find "$REPO/skills" -name SKILL.md -not -path '*/node_modules/*' -not -path '*/deprecated/*' -not -path '*/in-progress/*' -print0 |
-while IFS= read -r -d '' skill_md; do
-  src="$(dirname "$skill_md")"
-  name="$(basename "$src")"
-  target="$DEST/$name"
-
-  if [ -e "$target" ] && [ ! -L "$target" ]; then
-    rm -rf "$target"
+pending=()
+conflict=0
+while IFS= read -r skill_md; do
+  src="$repo/${skill_md%/SKILL.md}"
+  target="$dest/${src##*/}"
+  if [ -L "$target" ] && [ "$target" -ef "$src" ]; then
+    continue
   fi
+  if [ -e "$target" ] || [ -L "$target" ]; then
+    printf 'Existing skill needs review: %s\n' "$target" >&2
+    conflict=1
+  else
+    pending+=("$src")
+  fi
+done <<< "$catalog"
+[ "$conflict" -eq 0 ] || exit 1
 
-  ln -sfn "$src" "$target"
-  echo "linked $name -> $src"
+for src in "${pending[@]+${pending[@]}}"; do
+  target="$dest/${src##*/}"
+  # Use the link syscall so a directory created after preflight stays untouched.
+  perl -e 'symlink($ARGV[0], $ARGV[1]) or die "$ARGV[1]: $!\n"' "$src" "$target"
+  printf 'linked %s -> %s\n' "${src##*/}" "$src"
 done

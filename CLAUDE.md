@@ -1,14 +1,7 @@
-Skills are organized into bucket folders under `skills/`:
+# Maintaining the catalog
 
-- `engineering/` — daily code work
-- `productivity/` — daily non-code workflow tools
-- `misc/` — kept around but rarely used
-- `personal/` — tied to my own setup (mateonunez.co, ait), not promoted
-- `in-progress/` — drafts not yet ready to ship
-- `deprecated/` — no longer used
+The root README and the Claude plugin manifest list every active skill. The folders under `skills/` group them by use: engineering, productivity, design and interaction (`misc/`), and personal setup. Each folder has an index. Keep the three catalog surfaces in sync.
 
-Every skill in `engineering/`, `productivity/`, or `misc/` must have a reference in the top-level `README.md` and an entry in `.claude-plugin/plugin.json`. Skills in `personal/`, `in-progress/`, and `deprecated/` must not appear in either.
+Create one `SKILL.md` per skill. Match its name to the parent directory. Give its description a concrete trigger and include an example that distinguishes it from adjacent skills. Personal setup skills are documented for explicit invocation. Historical skills are available through Git history.
 
-Each skill entry in the top-level `README.md` must link the skill name to its `SKILL.md`.
-
-Each bucket folder has a `README.md` that lists every skill in the bucket with a one-line description, with the skill name linked to its `SKILL.md`.
+Keep general practices portable. Keep project facts and executable rules in their owning repositories. Run `./scripts/list-skills.sh` to inspect the catalog, `bash scripts/test-link-skills.sh` to check local linking and `git diff --check` before handing over changes.
