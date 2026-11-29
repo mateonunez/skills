@@ -1,11 +1,14 @@
 # Mateo Nunez’s Agent Skills
 
 <p align="center">
-  <img src="preview/skills-cover.png" alt="Good work. On repeat. 18 skills for how I build with coding agents." width="860">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="preview/skills-cover.png">
+    <img src="preview/skills-preview.gif" alt="Mateo Nunez’s Agent Skills. The After Hours track list becomes a working radio player." width="860">
+  </picture>
 </p>
 
 <p align="center">
-  <a href="preview/skills-launch.mp4">Watch the 15-second launch film</a>
+  <a href="preview/skills-launch.mp4?raw=true">Download the 32-second Agent Skills film (MP4 with sound)</a>
   · <a href="https://github.com/mateonunez/skills/releases">Releases</a>
   · <a href="#reference">Browse the 18 skills</a>
 </p>
@@ -26,7 +29,7 @@ npx skills add mateonunez/skills --skill prove-the-release -a codex -a claude-co
 
 Open a new agent session and ask:
 
-> Use `prove-the-release` to check this candidate. Match the build to the reviewed revision and tell me what we actually verified on the target device.
+> Use `prove-the-release` to check this download against its published checksum. Tell me exactly what passed and what still needs checking.
 
 | When I need to… | I reach for… |
 | --- | --- |
@@ -95,7 +98,13 @@ I use [Pitwall](https://github.com/mateonunez/pitwall) for local lane operations
 
 ## About the launch film
 
-The [HyperFrames composition](preview/index.html) is editable. It uses an excerpt of the local catalog command and shows what `prove-the-release` asks the agent to check. Music on. Nonsense off.
+The [editable HyperFrames composition](preview/index.html) names each skill, gives an example request, and shows what the result looks like:
+
+- [Review the Interface](skills/misc/review-the-interface/SKILL.md) turns an ordinary track list into a listening room with a working keyboard-controlled player.
+- [Motion with Purpose](skills/misc/motion-with-purpose/SKILL.md) makes a rail route and its landscape respond together when someone selects a stop.
+- [Prove the Release](skills/engineering/prove-the-release/SKILL.md) rejects a local lookalike and verifies the actual [v1.0.0 download](https://github.com/mateonunez/skills/releases/tag/v1.0.0) against the published SHA-256.
+
+[Creative references and footage notes](preview/references.md).
 
 ## License
 
