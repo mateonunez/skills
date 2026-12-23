@@ -1,0 +1,4 @@
+interface:
+  display_name: "Contract First"
+  short_description: "Test one behavior across clients and adapters"
+  default_prompt: "Use $contract-first to define the shared behavior, test a counterexample and verify each affected interface."
