@@ -1,5 +1,6 @@
 # Build and verify
 
+- [`contract-first`](./contract-first/SKILL.md) — Define one behavior and test the same success and failure across clients.
 - [`from-brief-to-build`](./from-brief-to-build/SKILL.md) — Take a feature from its brief to the real path people will use.
 - [`find-the-fault`](./find-the-fault/SKILL.md) — Reproduce the failure, find the cause and verify the same path.
 - [`review-the-diff`](./review-the-diff/SKILL.md) — Trace the diff to its callers and decide which evidence belongs in a PR artifact.

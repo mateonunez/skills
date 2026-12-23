@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Code review, testing and release checks for coding agents.",
   "skills": [
+    "./skills/engineering/contract-first",
     "./skills/engineering/from-brief-to-build",
     "./skills/engineering/find-the-fault",
     "./skills/engineering/review-the-diff",

@@ -22,6 +22,20 @@ Start a new session with a local change to review.
 
 ## The Mate’s Way
 
+For a behavior change, start with [Contract First](./skills/engineering/contract-first/SKILL.md). Install it in the project where the behavior lives.
+
+```sh
+npx skills add mateonunez/skills --skill contract-first -a codex -a claude-code
+```
+
+Open a new session and try a feature that already works on one client.
+
+> Use `contract-first` to bring Mark as read to another interface. What identifies the result? Show what happens if a newer result arrives before confirmation. Run both examples against the existing and new clients.
+
+To make this a project convention, put the following in the instructions your team and agents read. Link the project's existing contract index if it has one.
+
+> Before changing behavior, update the owning contract and one counterexample. Verify the same decision at the producer and every affected reader. Report unsupported paths separately.
+
 [One of my Pitwall tests](https://github.com/mateonunez/pitwall/commit/1504d4d29b335b3d16a39a240d0185f365511ed4) showed the command reached the terminal. Did the same conversation come back? [That took another check.](https://github.com/mateonunez/pitwall/pull/37)
 
 Try a recovery check in this checkout.
@@ -52,7 +66,7 @@ The test protects existing files, restores one missing link and checks that runn
 <details>
 <summary>Link a local checkout</summary>
 
-Run `./scripts/list-skills.sh` to inspect the catalog. Use `./scripts/link-skills.sh "$HOME/.agents/skills"` for Codex or `./scripts/link-skills.sh` for Claude Code. These links follow edits in this checkout.
+Run `./scripts/list-skills.sh` to inspect the catalog. Use `./scripts/link-skills.sh "$HOME/.agents/skills"` for Codex or `./scripts/link-skills.sh` for Claude Code. These links follow edits in this checkout. Verify discovery in a new agent session. If Codex skips a linked skill, install a copy in an unused destination (for example, `cp -R skills/engineering/contract-first "$HOME/.agents/skills/"` after removing your own link). Copies need refreshing after edits.
 
 If a name is taken, compare the two paths printed by the linker. Keep any local edits before choosing which copy to use. You can try the catalog in a separate empty directory with `./scripts/link-skills.sh /path/to/empty-directory`. After an interruption, rerun the same command. Correct links stay in place.
 
@@ -62,6 +76,7 @@ If a name is taken, compare the two paths printed by the linker. Keep any local 
 
 ### Build and verify
 
+- [`contract-first`](./skills/engineering/contract-first/SKILL.md) — Define one behavior and test the same success and failure across clients.
 - [`from-brief-to-build`](./skills/engineering/from-brief-to-build/SKILL.md) — Take a feature from its brief to the real path people will use.
 - [`find-the-fault`](./skills/engineering/find-the-fault/SKILL.md) — Reproduce the failure, find the cause and verify the same path.
 - [`review-the-diff`](./skills/engineering/review-the-diff/SKILL.md) — Trace the diff to its callers and decide which evidence belongs in a PR artifact.
